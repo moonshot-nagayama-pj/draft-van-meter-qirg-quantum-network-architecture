@@ -940,6 +940,25 @@ All nodes in the network will provide one or more of the following classes of in
 * **Control:** Classical control plane for establishing and managing connections and testing sessions.  Routing and multiplexing messages are included in the control plane.
 * **Management:** Network management for configuring the devices and monitoring operation.  Managing services provided by nodes, security, addressing, etc., and monitoring health of links, collecting statistics on traffic through the node, any alerts such as security, etc.
 
+
+~~~~~~~~
+  +---------------------------+      +
+ / Control                   /      /|
++---------------------------+      / |
+  +---------------------------+   +  |
+ / Data                      /    |  |
++---------------------------+     |  | Management
+  +---------------------------+   |  |
+ / Quantum                   /    |  |
++---------------------------+     |  |
+  +---------------------------+   | /
+ / Device                    /    |/
++---------------------------+     +
+
+~~~~~~~~
+{: artwork-name="fig-planes" artwork-align="center" title="Architecture Planes" }
+
+
 ## Device {#planes-device}
 
 This view is primarily for low-level development and maintenance and as a building block for higher-level protocols and software, as discussed in {{qubit-v-device}}.  No interpretation of the classical data as qubits or controls as qubit unitary or non-unitary operations is provided here.
@@ -984,7 +1003,7 @@ A complete network architecture consists of much more than the layers processing
 
 In a quantum network, this layering is less clear.  Classical network protocol layering is often presumed to include the sequential addition of headers while preparing a packet for transmission and processing proceeds down the protocol stack, with the process inverted on packet reception.  In quantum networks, the qubits themselves are not processed in this stacked fashion, and the related classical information typically involves separate messages with separate end points as hop-by-hop entanglement is extended to end-to-end entanglement through the actions of nodes all along the path.
 
-Nevertheless, the notion of _layers of responsibility_ or _separation of concerns_ is valid,with different needs at the link, network, and application.
+Nevertheless, the notion of _layers of responsibility_ or _separation of concerns_ is valid, with different needs at the link, network, and application.
 
 <!-- block couldn't figure out how to mermaid
   columns 3
