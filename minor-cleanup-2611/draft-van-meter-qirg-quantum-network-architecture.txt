@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 5 May 2027                                      Keio University
-                                                         1 November 2026
+Expires: 5 June 2027                                     Keio University
+                                                         2 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 May 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -1459,6 +1459,21 @@ Table of Contents
       collecting statistics on traffic through the node, any alerts such
       as security, etc.
 
+               +---------------------------+      +
+              / Control                   /      /|
+             +---------------------------+      / |
+               +---------------------------+   +  |
+              / Data                      /    |  |
+             +---------------------------+     |  | Management
+               +---------------------------+   |  |
+              / Quantum                   /    |  |
+             +---------------------------+     |  |
+               +---------------------------+   | /
+              / Device                    /    |/
+             +---------------------------+     +
+
+                       Figure 1: Architecture Planes
+
 13.1.  Device
 
    This view is primarily for low-level development and maintenance and
@@ -1536,8 +1551,8 @@ Table of Contents
    often described in terms of a layered protocol stack such as the
    7-layer OSI model (https://en.wikipedia.org/wiki/OSI_model), although
    the Internet can be more accurately described as a three-, four-, or
-   five-layer model (https://en.wikipedia.org/wiki/
-   Internet_protocol_suite#Layering_evolution_and_representations_in_the_literature),
+   five-layer model (https://en.wikipedia.org/wiki/Internet_protocol_
+   suite#Layering_evolution_and_representations_in_the_literature),
    depending in part on whether a distinction is made between the
    physical and link layers and in part on how the application layer is
    subdivided.
@@ -1566,7 +1581,7 @@ Table of Contents
    end entanglement through the actions of nodes all along the path.
 
    Nevertheless, the notion of _layers of responsibility_ or _separation
-   of concerns_ is valid,with different needs at the link, network, and
+   of concerns_ is valid, with different needs at the link, network, and
    application.
 
                        +---------------------------+
@@ -1579,7 +1594,7 @@ Table of Contents
                        | Physical                  |
                        +---------------------------+
 
-                         Figure 1: Protocol Layers
+                         Figure 2: Protocol Layers
 
 14.1.  Physical Layer
 
