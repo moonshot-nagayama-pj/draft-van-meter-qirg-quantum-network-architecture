@@ -194,6 +194,14 @@ informative:
   dur-w-state: DOI.10.1103/PhysRevA.62.062314
   E91: DOI.10.1103/PhysRevLett.67.661
   eisert-remote-gate: DOI.10.1103/PhysRevA.62.052317
+  etsi-qkd:
+    target: https://www.etsi.org/committee/qkd
+    title: Quantum Key Distribution (QKD)
+    author:
+        ins: ETSI
+        name: ETSI
+        org: ETSI
+    date: 2026
   fan-dgs-dist: DOI.10.1109/TQE.2025.3552006
   farhadi-sdn: DOI.10.1016/j.comnet.2015.02.014
   fischer-dgs: DOI.10.1109/QCE52317.2021.00049
@@ -214,6 +222,46 @@ informative:
   horsman-lattice-surgery: DOI.10.1088/1367-2630/14/12/123011
   huang-imaging-stars: DOI.10.1103/PhysRevLett.129.210502
   humphreys-deterministic-link: DOI.10.1038/s41586-018-0200-5
+  ieee-sa-roadmap:
+    target: https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg
+    title: Standardization Roadmap on Quantum Applications Industry Connections Activity Initiation Document (ICAID)
+    author:
+        ins: IEEE
+        name: IEEE
+        org: IEEE Standards Association
+    date: 2023
+  ieee-sa-std:
+    target: https://standards.ieee.org/initiatives/quantum-standards-activities/
+    title: IEEE Standards & Projects for Quantum Technologies
+    author:
+        ins: IEEE
+        name: IEEE
+        org: IEEE Standards Association
+    date: 2026
+  iso-jtc-3:
+    target: https://www.iso.org/committee/10138914.html
+    title: IEC/ISO JTC 3 Quantum technologies
+    author:
+        ins: ISO
+        name: ISO
+        org: ISO
+    date: 2026
+  itu-t-fg-qit4n:
+    target: https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx
+    title: ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)
+    author:
+        ins: ITU-T
+        name: ITU-T
+        org: ITU-T
+    date: 2026
+  itu-t-y3800:
+    target: https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y
+    title:  Y.3800 Series
+    author:
+        ins: ITU-T
+        name: ITU-T
+        org: ITU-T
+    date: 2026
   khatri-spooky: DOI.10.1038/s41534-020-00327-5
   kim-ft-million: DOI.10.1145/3620665.3640388
   koyama-24: DOI.10.1109/QCE60285.2024.00219
@@ -357,15 +405,15 @@ Other organizations, including national laboratories and standards development o
 Some of these are listed here for reference:
 
 * ETSI
-    - [Industry Specification Group (ISG) on Quantum Key Distribution (QKD)](https://www.etsi.org/committee/qkd)
+    - Industry Specification Group (ISG) on Quantum Key Distribution (QKD) {{etsi-qkd}}
 * IEEE Standards Association
-    - [IEEE Standards & Projects for Quantum Technologies](https://standards.ieee.org/initiatives/quantum-standards-activities/)
-    - [Standardization Roadmap on Quantum Applications](https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg)
+    - IEEE Standards & Projects for Quantum Technologies {{ieee-sa-std}}
+    - Standardization Roadmap on Quantum Applications {{ieee-sa-roadmap}}
 * ISO
-    - [IEC/ISO JTC 3 Quantum technologies](https://www.iso.org/committee/10138914.html)
+    - IEC/ISO JTC 3 Quantum technologies {{iso-jtc-3}}
 * ITU-T
-    - [ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)](https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx)
-    - [Y.3800 series](https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y) on quantum key distribution networks
+    - ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N) {{itu-t-fg-qit4n}}
+    - Y.3800 series on quantum key distribution networks {{itu-t-y3800}}
 * National Institute of Standards and Technology (NIST)
     - Single-Photon Sources and Detectors Dictionary {{nist-singles}}
 * Quantum Internet Research Group (QIRG) (part of IRTF)
