@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 5 June 2027                                     Keio University
-                                                         2 December 2026
+Expires: 6 June 2027                                     Keio University
+                                                         3 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -260,30 +260,27 @@ Table of Contents
    *  ETSI
 
       -  Industry Specification Group (ISG) on Quantum Key Distribution
-         (QKD) (https://www.etsi.org/committee/qkd)
+         (QKD) [etsi-qkd]
 
    *  IEEE Standards Association
 
       -  IEEE Standards & Projects for Quantum Technologies
-         (https://standards.ieee.org/initiatives/quantum-standards-
-         activities/)
+         [ieee-sa-std]
 
-      -  Standardization Roadmap on Quantum Applications (https://ieee-
-         sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg)
+      -  Standardization Roadmap on Quantum Applications
+         [ieee-sa-roadmap]
 
    *  ISO
 
-      -  IEC/ISO JTC 3 Quantum technologies (https://www.iso.org/
-         committee/10138914.html)
+      -  IEC/ISO JTC 3 Quantum technologies [iso-jtc-3]
 
    *  ITU-T
 
       -  ITU-T Focus Group on Quantum Information Technology for
-         Networks (FG-QIT4N) (https://www.itu.int/en/ITU-
-         T/focusgroups/qit4n/Pages/default.aspx)
+         Networks (FG-QIT4N) [itu-t-fg-qit4n]
 
-      -  Y.3800 series (https://www.itu.int/itu-t/recommendations/
-         index.aspx?ser=Y) on quantum key distribution networks
+      -  Y.3800 series on quantum key distribution networks
+         [itu-t-y3800]
 
    *  National Institute of Standards and Technology (NIST)
 
@@ -2742,6 +2739,9 @@ Table of Contents
               62, no. 5, DOI 10.1103/physreva.62.052317, October 2000,
               <https://doi.org/10.1103/physreva.62.052317>.
 
+   [etsi-qkd] ETSI, "Quantum Key Distribution (QKD)", 2026,
+              <https://www.etsi.org/committee/qkd>.
+
    [fan-dgs-dist]
               Fan, X., Zhan, C., Gupta, H., and C. Ramakrishnan,
               "Optimized Distribution of Entanglement Graph States in
@@ -2923,6 +2923,18 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-zhu-qirg-
               qdcp-01>.
 
+   [ieee-sa-roadmap]
+              IEEE, "Standardization Roadmap on Quantum Applications
+              Industry Connections Activity Initiation Document
+              (ICAID)", 2023, <https://ieee-sa.imeetcentral.com/p/
+              eAAAAAAASqm9AAAAAFU6etg>.
+
+   [ieee-sa-std]
+              IEEE, "IEEE Standards & Projects for Quantum
+              Technologies", 2026,
+              <https://standards.ieee.org/initiatives/quantum-standards-
+              activities/>.
+
    [ilo-okeke-clock]
               Ilo-Okeke, E., Tessler, L., Dowling, J., and T. Byrnes,
               "Remote quantum clock synchronization without synchronized
@@ -2930,6 +2942,20 @@ Table of Contents
               Quantum Information vol. 4, no. 1,
               DOI 10.1038/s41534-018-0090-2, August 2018,
               <https://doi.org/10.1038/s41534-018-0090-2>.
+
+   [iso-jtc-3]
+              ISO, "IEC/ISO JTC 3 Quantum technologies", 2026,
+              <https://www.iso.org/committee/10138914.html>.
+
+   [itu-t-fg-qit4n]
+              ITU-T, "ITU-T Focus Group on Quantum Information
+              Technology for Networks (FG-QIT4N)", 2026,
+              <https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/
+              default.aspx>.
+
+   [itu-t-y3800]
+              ITU-T, "Y.3800 Series", 2026, <https://www.itu.int/itu-
+              t/recommendations/index.aspx?ser=Y>.
 
    [khatri-spooky]
               Khatri, S., Brady, A., Desporte, R., Bart, M., and J.
