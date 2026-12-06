@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 6 June 2027                                     Keio University
-                                                         3 December 2026
+Expires: 9 June 2027                                     Keio University
+                                                         6 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 9 June 2027.
 
 Copyright Notice
 
@@ -941,8 +941,8 @@ Table of Contents
 
    The first deployment of production-level, distant quantum
    entanglement is likely to be in a _quantum multicomputer_
-   [rdv-thesis], based on the same principles as classical distributed-
-   memory supercomputers from the Caltech Cosmic Cube
+   [rdv-thesis] [steane-ion], based on the same principles as classical
+   distributed-memory supercomputers from the Caltech Cosmic Cube
    [seitz-cosmic-cube] to Fugaku [wikipedia-fugaku].  Multicomputer
    deployments will likely involve computational nodes, optical
    switches, Bell state analyzers, and possibly entangled photon pair
@@ -3234,6 +3234,12 @@ Table of Contents
               interconnects for neutral-atom arrays", arXiv,
               DOI 10.48550/ARXIV.2408.08955, 2024,
               <https://doi.org/10.48550/ARXIV.2408.08955>.
+
+   [steane-ion]
+              Steane, A. and D. Lucas, "Quantum computing with trapped
+              ions, atoms and light", arXiv,  arXiv, DOI 
+              10.48550/ARXIV.QUANT-PH/0004053, 2000,
+              <https://doi.org/10.48550/ARXIV.QUANT-PH/0004053>.
 
    [sutcliffe-dist-qec]
               Sutcliffe, E., Jonnadula, B., Le Gall, C., Moylett, A.,
