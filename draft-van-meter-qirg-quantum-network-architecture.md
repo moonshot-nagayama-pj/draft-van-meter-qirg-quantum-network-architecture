@@ -331,6 +331,7 @@ informative:
   seitz-cosmic-cube: DOI.10.1145/2465.2467
   shapourian-qdc-infra: DOI.10.48550/arXiv.2501.05598
   sinclair-ft-interconnect: DOI.10.48550/arxiv.2408.08955
+  steane-ion: DOI.10.48550/arXiv.quant-ph/0004053
   sutcliffe-dist-qec: DOI.10.1109/QCE65121.2025.00076
   taherkhani-byz: DOI.10.1088/2058-9565/aa9bb1
   tdc_toolkit: DOI.10.5281/zenodo.16932740
@@ -707,7 +708,7 @@ As noted in the 2022 roadmap for quantum interconnects {{awschalom-roadmap}}, en
 
 ## Multicomputer
 
-The first deployment of production-level, distant quantum entanglement is likely to be in a _quantum multicomputer_ {{rdv-thesis}}, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube {{seitz-cosmic-cube}} to Fugaku {{wikipedia-fugaku}}.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture {{choi-fat-tree}} has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.
+The first deployment of production-level, distant quantum entanglement is likely to be in a _quantum multicomputer_ {{rdv-thesis}} {{steane-ion}}, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube {{seitz-cosmic-cube}} to Fugaku {{wikipedia-fugaku}}.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture {{choi-fat-tree}} has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.
 
 A multicomputer may be a noisy, intermediate-scale quantum (NISQ) system without quantum error correction {{preskill-nisq}}, or may be a fault-tolerant system.  Fault-tolerant systems are variously described as fault-tolerant quantum computers (FTQC), fault-tolerant application-scale quantum (FASQ) systems, or cryptographically relevant quantum computers (CRQC).  FTQCs require the network to generate many more entangled states with tight timing requirements to allow distributed quantum error correction or the creation of fully error-corrected entangled states for application use.
 
