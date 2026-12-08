@@ -333,8 +333,10 @@ informative:
   sinclair-ft-interconnect: DOI.10.48550/arxiv.2408.08955
   steane-ion: DOI.10.48550/arXiv.quant-ph/0004053
   sutcliffe-dist-qec: DOI.10.1109/QCE65121.2025.00076
+  taherkhani-autoconfig: DOI.10.1109/QCE65121.2025.00141
   taherkhani-byz: DOI.10.1088/2058-9565/aa9bb1
   tdc_toolkit: DOI.10.5281/zenodo.16932740
+  tekleab-switching: DOI.10.48550/arXiv.2605.07295
   tennenhouse-an-arch: DOI.10.1145/231699.231701
   van-meter-dist-arith: DOI.10.1145/1324177.1324179
   van-meter-opt-timing: DOI.10.48550/arXiv.1701.04586
@@ -1317,9 +1319,11 @@ Depending on operational needs and the severity of such changes, necessary adjus
 
 The first task of link management is naturally configuration of the link for operational use.  A link cannot be declared operational until a fidelity and an entanglement generation rate have been established, in order to participate in routing and resource allocation for multiplexing.  During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.
 
-The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters.
+The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters, as described above.
 
-Multidrop links will require more extensive monitoring and reporting.
+Multidrop and switched links will require more extensive monitoring and reporting.
+
+In addition to physical parameters, logical parameters such as link identifiers and node or interface addresses must be configured.  This process may be automated for switched and multidrop links {{taherkhani-autoconfig}}.
 
 # Connections
 
@@ -1339,7 +1343,9 @@ The API used by classical software to interface with the quantum depends on whic
 
 Both link usage time slots and memory can be shared among multiple connections and therefore must be actively managed via a multiplexing system.  This task is particularly challenging in switched networks.
 
-The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS {{I-D.draft-kaws-qirg-advent}}.  These protocols use a unitless link cost.  It is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput {{van-meter-sys-design}}, {{van-meter-path-sel}}.  A number of approaches have been proposed {{abane-routing}}.
+The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS {{I-D.draft-kaws-qirg-advent}}.  These protocols use a unitless link cost, although one common convention in classical networks is to set link cost as inverse bandwidth.  In quantum networks it is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput {{van-meter-sys-design}}, {{van-meter-path-sel}}.  A number of approaches to the routing problem have been proposed in the literature {{abane-routing}}.
+
+Just as switched Ethernet uses protocols such as spanning tree underneath the network routing protocols such as OSPF and internetwork routing protocols such as BGP, a single PSD can use a separate protocol for BSA assignment and switch setting in LAN-level resource allocation {{tekleab-switching}}.
 
 # Classical Communication {#classical-comm}
 
