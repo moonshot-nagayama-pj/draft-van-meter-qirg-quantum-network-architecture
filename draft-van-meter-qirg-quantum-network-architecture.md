@@ -194,6 +194,14 @@ informative:
   dur-w-state: DOI.10.1103/PhysRevA.62.062314
   E91: DOI.10.1103/PhysRevLett.67.661
   eisert-remote-gate: DOI.10.1103/PhysRevA.62.052317
+  etsi-qkd:
+    target: https://www.etsi.org/committee/qkd
+    title: Quantum Key Distribution (QKD)
+    author:
+        ins: ETSI
+        name: ETSI
+        org: ETSI
+    date: 2026
   fan-dgs-dist: DOI.10.1109/TQE.2025.3552006
   farhadi-sdn: DOI.10.1016/j.comnet.2015.02.014
   fischer-dgs: DOI.10.1109/QCE52317.2021.00049
@@ -214,6 +222,46 @@ informative:
   horsman-lattice-surgery: DOI.10.1088/1367-2630/14/12/123011
   huang-imaging-stars: DOI.10.1103/PhysRevLett.129.210502
   humphreys-deterministic-link: DOI.10.1038/s41586-018-0200-5
+  ieee-sa-roadmap:
+    target: https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg
+    title: Standardization Roadmap on Quantum Applications Industry Connections Activity Initiation Document (ICAID)
+    author:
+        ins: IEEE
+        name: IEEE
+        org: IEEE Standards Association
+    date: 2023
+  ieee-sa-std:
+    target: https://standards.ieee.org/initiatives/quantum-standards-activities/
+    title: IEEE Standards & Projects for Quantum Technologies
+    author:
+        ins: IEEE
+        name: IEEE
+        org: IEEE Standards Association
+    date: 2026
+  iso-jtc-3:
+    target: https://www.iso.org/committee/10138914.html
+    title: IEC/ISO JTC 3 Quantum technologies
+    author:
+        ins: ISO
+        name: ISO
+        org: ISO
+    date: 2026
+  itu-t-fg-qit4n:
+    target: https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx
+    title: ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)
+    author:
+        ins: ITU-T
+        name: ITU-T
+        org: ITU-T
+    date: 2026
+  itu-t-y3800:
+    target: https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y
+    title:  Y.3800 Series
+    author:
+        ins: ITU-T
+        name: ITU-T
+        org: ITU-T
+    date: 2026
   khatri-spooky: DOI.10.1038/s41534-020-00327-5
   kim-ft-million: DOI.10.1145/3620665.3640388
   koyama-24: DOI.10.1109/QCE60285.2024.00219
@@ -283,9 +331,12 @@ informative:
   seitz-cosmic-cube: DOI.10.1145/2465.2467
   shapourian-qdc-infra: DOI.10.48550/arXiv.2501.05598
   sinclair-ft-interconnect: DOI.10.48550/arxiv.2408.08955
+  steane-ion: DOI.10.48550/arXiv.quant-ph/0004053
   sutcliffe-dist-qec: DOI.10.1109/QCE65121.2025.00076
+  taherkhani-autoconfig: DOI.10.1109/QCE65121.2025.00141
   taherkhani-byz: DOI.10.1088/2058-9565/aa9bb1
   tdc_toolkit: DOI.10.5281/zenodo.16932740
+  tekleab-switching: DOI.10.48550/arXiv.2605.07295
   tennenhouse-an-arch: DOI.10.1145/231699.231701
   van-meter-dist-arith: DOI.10.1145/1324177.1324179
   van-meter-opt-timing: DOI.10.48550/arXiv.1701.04586
@@ -357,15 +408,15 @@ Other organizations, including national laboratories and standards development o
 Some of these are listed here for reference:
 
 * ETSI
-    - [Industry Specification Group (ISG) on Quantum Key Distribution (QKD)](https://www.etsi.org/committee/qkd)
+    - Industry Specification Group (ISG) on Quantum Key Distribution (QKD) {{etsi-qkd}}
 * IEEE Standards Association
-    - [IEEE Standards & Projects for Quantum Technologies](https://standards.ieee.org/initiatives/quantum-standards-activities/)
-    - [Standardization Roadmap on Quantum Applications](https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg)
+    - IEEE Standards & Projects for Quantum Technologies {{ieee-sa-std}}
+    - Standardization Roadmap on Quantum Applications {{ieee-sa-roadmap}}
 * ISO
-    - [IEC/ISO JTC 3 Quantum technologies](https://www.iso.org/committee/10138914.html)
+    - IEC/ISO JTC 3 Quantum technologies {{iso-jtc-3}}
 * ITU-T
-    - [ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)](https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx)
-    - [Y.3800 series](https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y) on quantum key distribution networks
+    - ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N) {{itu-t-fg-qit4n}}
+    - Y.3800 series on quantum key distribution networks {{itu-t-y3800}}
 * National Institute of Standards and Technology (NIST)
     - Single-Photon Sources and Detectors Dictionary {{nist-singles}}
 * Quantum Internet Research Group (QIRG) (part of IRTF)
@@ -659,7 +710,7 @@ As noted in the 2022 roadmap for quantum interconnects {{awschalom-roadmap}}, en
 
 ## Multicomputer
 
-The first deployment of production-level, distant quantum entanglement is likely to be in a _quantum multicomputer_ {{rdv-thesis}}, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube {{seitz-cosmic-cube}} to Fugaku {{wikipedia-fugaku}}.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture {{choi-fat-tree}} has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.
+The first deployment of production-level, distant quantum entanglement is likely to be in a _quantum multicomputer_ {{rdv-thesis}} {{steane-ion}}, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube {{seitz-cosmic-cube}} to Fugaku {{wikipedia-fugaku}}.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture {{choi-fat-tree}} has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.
 
 A multicomputer may be a noisy, intermediate-scale quantum (NISQ) system without quantum error correction {{preskill-nisq}}, or may be a fault-tolerant system.  Fault-tolerant systems are variously described as fault-tolerant quantum computers (FTQC), fault-tolerant application-scale quantum (FASQ) systems, or cryptographically relevant quantum computers (CRQC).  FTQCs require the network to generate many more entangled states with tight timing requirements to allow distributed quantum error correction or the creation of fully error-corrected entangled states for application use.
 
@@ -940,6 +991,25 @@ All nodes in the network will provide one or more of the following classes of in
 * **Control:** Classical control plane for establishing and managing connections and testing sessions.  Routing and multiplexing messages are included in the control plane.
 * **Management:** Network management for configuring the devices and monitoring operation.  Managing services provided by nodes, security, addressing, etc., and monitoring health of links, collecting statistics on traffic through the node, any alerts such as security, etc.
 
+
+~~~~~~~~
+  +---------------------------+      +
+ / Control                   /      /|
++---------------------------+      / |
+  +---------------------------+   +  |
+ / Data                      /    |  |
++---------------------------+     |  | Management
+  +---------------------------+   |  |
+ / Quantum                   /    |  |
++---------------------------+     |  |
+  +---------------------------+   | /
+ / Device                    /    |/
++---------------------------+     +
+
+~~~~~~~~
+{: artwork-name="fig-planes" artwork-align="center" title="Architecture Planes" }
+
+
 ## Device {#planes-device}
 
 This view is primarily for low-level development and maintenance and as a building block for higher-level protocols and software, as discussed in {{qubit-v-device}}.  No interpretation of the classical data as qubits or controls as qubit unitary or non-unitary operations is provided here.
@@ -984,9 +1054,7 @@ A complete network architecture consists of much more than the layers processing
 
 In a quantum network, this layering is less clear.  Classical network protocol layering is often presumed to include the sequential addition of headers while preparing a packet for transmission and processing proceeds down the protocol stack, with the process inverted on packet reception.  In quantum networks, the qubits themselves are not processed in this stacked fashion, and the related classical information typically involves separate messages with separate end points as hop-by-hop entanglement is extended to end-to-end entanglement through the actions of nodes all along the path.
 
-Nevertheless, the notion of _layers of responsibility_ or _separation of concerns_ is valid,with different needs at the link, network, and application.
-
-(More to be added here.)
+Nevertheless, the notion of _layers of responsibility_ or _separation of concerns_ is valid, with different needs at the link, network, and application.
 
 <!-- block couldn't figure out how to mermaid
   columns 3
@@ -1249,15 +1317,17 @@ Depending on operational needs and the severity of such changes, necessary adjus
 
 ## Link and Channel Management
 
-The first task of link management is naturally configuration of the link.
+The first task of link management is naturally configuration of the link for operational use.  A link cannot be declared operational until a fidelity and an entanglement generation rate have been established, in order to participate in routing and resource allocation for multiplexing.  During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.
 
-During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.
+The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters, as described above.
 
-Supplies information about link fidelity and rate to other subsystems such as routing and connection setup.
+Multidrop and switched links will require more extensive monitoring and reporting.
+
+In addition to physical parameters, logical parameters such as link identifiers and node or interface addresses must be configured.  This process may be automated for switched and multidrop links {{taherkhani-autoconfig}}.
 
 # Connections
 
-No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an order set of entangled states to be consumed by applications. A connection is _stateful_ at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be _connection aware_, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be _fully stateful_, tracking the disposition of specific, named quantum states.
+No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an ordered set of entangled states to be consumed by applications. A connection is _stateful_ at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be _connection aware_, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be _fully stateful_, tracking the disposition of specific, named quantum states.
 
 Connections may be created using either a fully-distributed protocol {{I-D.draft-van-meter-qirg-quantum-connection-setup}} or a centralized mechanism.  In either case, qNodes involved in the connection receive RuleSets that are created by a single controller to coordinate local operations to build the end-to-end entangled states requested by an application.
 
@@ -1273,7 +1343,9 @@ The API used by classical software to interface with the quantum depends on whic
 
 Both link usage time slots and memory can be shared among multiple connections and therefore must be actively managed via a multiplexing system.  This task is particularly challenging in switched networks.
 
-The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS {{I-D.draft-kaws-qirg-advent}}.  These protocols use a unitless link cost.  It is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput {{van-meter-sys-design}}, {{van-meter-path-sel}}.  A number of approaches have been proposed {{abane-routing}}.
+The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS {{I-D.draft-kaws-qirg-advent}}.  These protocols use a unitless link cost, although one common convention in classical networks is to set link cost as inverse bandwidth.  In quantum networks it is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput {{van-meter-sys-design}}, {{van-meter-path-sel}}.  A number of approaches to the routing problem have been proposed in the literature {{abane-routing}}.
+
+Just as switched Ethernet uses protocols such as spanning tree underneath the network routing protocols such as OSPF and internetwork routing protocols such as BGP, a single PSD can use a separate protocol for BSA assignment and switch setting in LAN-level resource allocation {{tekleab-switching}}.
 
 # Classical Communication {#classical-comm}
 
