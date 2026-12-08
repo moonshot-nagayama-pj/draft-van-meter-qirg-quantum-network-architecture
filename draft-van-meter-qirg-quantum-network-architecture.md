@@ -1315,15 +1315,15 @@ Depending on operational needs and the severity of such changes, necessary adjus
 
 ## Link and Channel Management
 
-The first task of link management is naturally configuration of the link.
+The first task of link management is naturally configuration of the link for operational use.  A link cannot be declared operational until a fidelity and an entanglement generation rate have been established, in order to participate in routing and resource allocation for multiplexing.  During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.
 
-During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.
+The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters.
 
-Supplies information about link fidelity and rate to other subsystems such as routing and connection setup.
+Multidrop links will require more extensive monitoring and reporting.
 
 # Connections
 
-No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an order set of entangled states to be consumed by applications. A connection is _stateful_ at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be _connection aware_, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be _fully stateful_, tracking the disposition of specific, named quantum states.
+No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an ordered set of entangled states to be consumed by applications. A connection is _stateful_ at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be _connection aware_, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be _fully stateful_, tracking the disposition of specific, named quantum states.
 
 Connections may be created using either a fully-distributed protocol {{I-D.draft-van-meter-qirg-quantum-connection-setup}} or a centralized mechanism.  In either case, qNodes involved in the connection receive RuleSets that are created by a single controller to coordinate local operations to build the end-to-end entangled states requested by an application.
 
