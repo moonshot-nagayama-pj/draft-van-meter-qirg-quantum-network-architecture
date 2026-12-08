@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 5 May 2027                                      Keio University
-                                                         1 November 2026
+Expires: 11 June 2027                                    Keio University
+                                                         8 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 May 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -260,30 +260,27 @@ Table of Contents
    *  ETSI
 
       -  Industry Specification Group (ISG) on Quantum Key Distribution
-         (QKD) (https://www.etsi.org/committee/qkd)
+         (QKD) [etsi-qkd]
 
    *  IEEE Standards Association
 
       -  IEEE Standards & Projects for Quantum Technologies
-         (https://standards.ieee.org/initiatives/quantum-standards-
-         activities/)
+         [ieee-sa-std]
 
-      -  Standardization Roadmap on Quantum Applications (https://ieee-
-         sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg)
+      -  Standardization Roadmap on Quantum Applications
+         [ieee-sa-roadmap]
 
    *  ISO
 
-      -  IEC/ISO JTC 3 Quantum technologies (https://www.iso.org/
-         committee/10138914.html)
+      -  IEC/ISO JTC 3 Quantum technologies [iso-jtc-3]
 
    *  ITU-T
 
       -  ITU-T Focus Group on Quantum Information Technology for
-         Networks (FG-QIT4N) (https://www.itu.int/en/ITU-
-         T/focusgroups/qit4n/Pages/default.aspx)
+         Networks (FG-QIT4N) [itu-t-fg-qit4n]
 
-      -  Y.3800 series (https://www.itu.int/itu-t/recommendations/
-         index.aspx?ser=Y) on quantum key distribution networks
+      -  Y.3800 series on quantum key distribution networks
+         [itu-t-y3800]
 
    *  National Institute of Standards and Technology (NIST)
 
@@ -944,8 +941,8 @@ Table of Contents
 
    The first deployment of production-level, distant quantum
    entanglement is likely to be in a _quantum multicomputer_
-   [rdv-thesis], based on the same principles as classical distributed-
-   memory supercomputers from the Caltech Cosmic Cube
+   [rdv-thesis] [steane-ion], based on the same principles as classical
+   distributed-memory supercomputers from the Caltech Cosmic Cube
    [seitz-cosmic-cube] to Fugaku [wikipedia-fugaku].  Multicomputer
    deployments will likely involve computational nodes, optical
    switches, Bell state analyzers, and possibly entangled photon pair
@@ -1459,6 +1456,21 @@ Table of Contents
       collecting statistics on traffic through the node, any alerts such
       as security, etc.
 
+               +---------------------------+      +
+              / Control                   /      /|
+             +---------------------------+      / |
+               +---------------------------+   +  |
+              / Data                      /    |  |
+             +---------------------------+     |  | Management
+               +---------------------------+   |  |
+              / Quantum                   /    |  |
+             +---------------------------+     |  |
+               +---------------------------+   | /
+              / Device                    /    |/
+             +---------------------------+     +
+
+                       Figure 1: Architecture Planes
+
 13.1.  Device
 
    This view is primarily for low-level development and maintenance and
@@ -1536,8 +1548,8 @@ Table of Contents
    often described in terms of a layered protocol stack such as the
    7-layer OSI model (https://en.wikipedia.org/wiki/OSI_model), although
    the Internet can be more accurately described as a three-, four-, or
-   five-layer model (https://en.wikipedia.org/wiki/
-   Internet_protocol_suite#Layering_evolution_and_representations_in_the_literature),
+   five-layer model (https://en.wikipedia.org/wiki/Internet_protocol_
+   suite#Layering_evolution_and_representations_in_the_literature),
    depending in part on whether a distinction is made between the
    physical and link layers and in part on how the application layer is
    subdivided.
@@ -1566,10 +1578,8 @@ Table of Contents
    end entanglement through the actions of nodes all along the path.
 
    Nevertheless, the notion of _layers of responsibility_ or _separation
-   of concerns_ is valid,with different needs at the link, network, and
+   of concerns_ is valid, with different needs at the link, network, and
    application.
-
-   (More to be added here.)
 
                        +---------------------------+
                        | Application               |
@@ -1581,7 +1591,7 @@ Table of Contents
                        | Physical                  |
                        +---------------------------+
 
-                         Figure 1: Protocol Layers
+                         Figure 2: Protocol Layers
 
 14.1.  Physical Layer
 
@@ -2081,19 +2091,33 @@ Table of Contents
 16.7.  Link and Channel Management
 
    The first task of link management is naturally configuration of the
-   link.
+   link for operational use.  A link cannot be declared operational
+   until a fidelity and an entanglement generation rate have been
+   established, in order to participate in routing and resource
+   allocation for multiplexing.  During operation, the ongoing tasks
+   include management of fidelity, trial rate, detection parameters,
+   etc.
 
-   During operation, the ongoing tasks include management of fidelity,
-   trial rate, detection parameters, etc.
+   The link and channel management subsystem supply information about
+   link fidelity and rate to other subsystems such as routing and
+   multiplexing to support connection setup.  Initial values may be hand
+   configured.  Although these values may remain static in some
+   networks, robust, autonomous operation will require continous
+   monitoring and updating of physical parameters, as described above.
 
-   Supplies information about link fidelity and rate to other subsystems
-   such as routing and connection setup.
+   Multidrop and switched links will require more extensive monitoring
+   and reporting.
+
+   In addition to physical parameters, logical parameters such as link
+   identifiers and node or interface addresses must be configured.  This
+   process may be automated for switched and multidrop links
+   [taherkhani-autoconfig].
 
 17.  Connections
 
    No task involving quantum communication ever involves a single qubit
    or single entangled state.  The connection provides the framework for
-   managing the creation of an order set of entangled states to be
+   managing the creation of an ordered set of entangled states to be
    consumed by applications.  A connection is _stateful_ at the end
    nodes.  Nodes involved in the creation of end-to-end entanglement for
    those end nodes will be _connection aware_, meaning that they can
@@ -2133,11 +2157,20 @@ Table of Contents
    The discovery of the physical topology can be based on link state
    protocols, such as direct adaptation of OSPF or IS-IS
    [I-D.draft-kaws-qirg-advent].  These protocols use a unitless link
-   cost.  It is known that, at least for certain physical systems,
-   selecting a link cost corresponding to "seconds per Bell pair of a
-   given fidelity" produces good correlation between low path cost and
-   high throughput [van-meter-sys-design], [van-meter-path-sel].  A
-   number of approaches have been proposed [abane-routing].
+   cost, although one common convention in classical networks is to set
+   link cost as inverse bandwidth.  In quantum networks it is known
+   that, at least for certain physical systems, selecting a link cost
+   corresponding to "seconds per Bell pair of a given fidelity" produces
+   good correlation between low path cost and high throughput
+   [van-meter-sys-design], [van-meter-path-sel].  A number of approaches
+   to the routing problem have been proposed in the literature
+   [abane-routing].
+
+   Just as switched Ethernet uses protocols such as spanning tree
+   underneath the network routing protocols such as OSPF and
+   internetwork routing protocols such as BGP, a single PSD can use a
+   separate protocol for BSA assignment and switch setting in LAN-level
+   resource allocation [tekleab-switching].
 
 20.  Classical Communication
 
@@ -2729,6 +2762,9 @@ Table of Contents
               62, no. 5, DOI 10.1103/physreva.62.052317, October 2000,
               <https://doi.org/10.1103/physreva.62.052317>.
 
+   [etsi-qkd] ETSI, "Quantum Key Distribution (QKD)", 2026,
+              <https://www.etsi.org/committee/qkd>.
+
    [fan-dgs-dist]
               Fan, X., Zhan, C., Gupta, H., and C. Ramakrishnan,
               "Optimized Distribution of Entanglement Graph States in
@@ -2910,6 +2946,18 @@ Table of Contents
               <https://datatracker.ietf.org/doc/html/draft-zhu-qirg-
               qdcp-01>.
 
+   [ieee-sa-roadmap]
+              IEEE, "Standardization Roadmap on Quantum Applications
+              Industry Connections Activity Initiation Document
+              (ICAID)", 2023, <https://ieee-sa.imeetcentral.com/p/
+              eAAAAAAASqm9AAAAAFU6etg>.
+
+   [ieee-sa-std]
+              IEEE, "IEEE Standards & Projects for Quantum
+              Technologies", 2026,
+              <https://standards.ieee.org/initiatives/quantum-standards-
+              activities/>.
+
    [ilo-okeke-clock]
               Ilo-Okeke, E., Tessler, L., Dowling, J., and T. Byrnes,
               "Remote quantum clock synchronization without synchronized
@@ -2917,6 +2965,20 @@ Table of Contents
               Quantum Information vol. 4, no. 1,
               DOI 10.1038/s41534-018-0090-2, August 2018,
               <https://doi.org/10.1038/s41534-018-0090-2>.
+
+   [iso-jtc-3]
+              ISO, "IEC/ISO JTC 3 Quantum technologies", 2026,
+              <https://www.iso.org/committee/10138914.html>.
+
+   [itu-t-fg-qit4n]
+              ITU-T, "ITU-T Focus Group on Quantum Information
+              Technology for Networks (FG-QIT4N)", 2026,
+              <https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/
+              default.aspx>.
+
+   [itu-t-y3800]
+              ITU-T, "Y.3800 Series", 2026, <https://www.itu.int/itu-
+              t/recommendations/index.aspx?ser=Y>.
 
    [khatri-spooky]
               Khatri, S., Brady, A., Desporte, R., Bart, M., and J.
@@ -3196,6 +3258,12 @@ Table of Contents
               DOI 10.48550/ARXIV.2408.08955, 2024,
               <https://doi.org/10.48550/ARXIV.2408.08955>.
 
+   [steane-ion]
+              Steane, A. and D. Lucas, "Quantum computing with trapped
+              ions, atoms and light", arXiv,  arXiv, DOI 
+              10.48550/ARXIV.QUANT-PH/0004053, 2000,
+              <https://doi.org/10.48550/ARXIV.QUANT-PH/0004053>.
+
    [sutcliffe-dist-qec]
               Sutcliffe, E., Jonnadula, B., Le Gall, C., Moylett, A.,
               and C. Westoby, "Distributed Quantum Error Correction
@@ -3204,6 +3272,14 @@ Table of Contents
               Engineering (QCE) pp. 649-657,
               DOI 10.1109/qce65121.2025.00076, August 2025,
               <https://doi.org/10.1109/qce65121.2025.00076>.
+
+   [taherkhani-autoconfig]
+              Taherkhani, A., Todd, A., Teramoto, K., Meter, R., and S.
+              Nagayama, "Automatic Configuration Protocols for Optical
+              Quantum Networks", IEEE, 2025 IEEE International
+              Conference on Quantum Computing and Engineering (QCE) pp.
+              1263-1273, DOI 10.1109/qce65121.2025.00141, August 2025,
+              <https://doi.org/10.1109/qce65121.2025.00141>.
 
    [taherkhani-byz]
               Taherkhani, M., Navi, K., and R. Meter, "Resource-aware
@@ -3217,6 +3293,13 @@ Table of Contents
               Todd, A. and K. Teramoto, "tdc_toolkit", Zenodo,
               DOI 10.5281/ZENODO.16932740, June 2026,
               <https://doi.org/10.5281/ZENODO.16932740>.
+
+   [tekleab-switching]
+              Tekleab, A., Shen, Y., Yutaro, Y., Taherkhani, A., Van
+              Meter, R., and S. Nagayama, "A Distributed Switching
+              Protocol for Quantum Networks", arXiv,
+              DOI 10.48550/ARXIV.2605.07295, 2026,
+              <https://doi.org/10.48550/ARXIV.2605.07295>.
 
    [tennenhouse-an-arch]
               Tennenhouse, D. and D. Wetherall, "Towards an active

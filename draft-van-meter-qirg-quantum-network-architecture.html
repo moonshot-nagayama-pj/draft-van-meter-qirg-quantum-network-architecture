@@ -11,24 +11,24 @@
 <meta content="
        This quantum network architecture defines a set of planes providing different views of the network, supporting different responsibilities and modes of operation; a set of device, node and link types; some network topologies, deployment scenarios and their relationship to applications; and key design decisions as a result of corresponding requirements. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="network architecture" name="keyword">
 <meta content="quantum repeater" name="keyword">
 <meta content="draft-van-meter-qirg-quantum-network-architecture-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.6
 -->
 <link href="draft-van-meter-qirg-quantum-network-architecture.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1029,7 +1029,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1044,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">QNA</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Van Meter, et al.</td>
-<td class="center">Expires 5 May 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-van-meter-qirg-quantum-network-architecture-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-01" class="published">1 November 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-05">5 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1119,7 +1119,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 5 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1629,7 +1629,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
           <p id="section-4-3.1.1">ETSI<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.1.2.1">
-              <p id="section-4-3.1.2.1.1"><a href="https://www.etsi.org/committee/qkd">Industry Specification Group (ISG) on Quantum Key Distribution (QKD)</a><a href="#section-4-3.1.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.1.2.1.1">Industry Specification Group (ISG) on Quantum Key Distribution (QKD) <span>[<a href="#etsi-qkd" class="cite xref">etsi-qkd</a>]</span><a href="#section-4-3.1.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1637,10 +1637,10 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
           <p id="section-4-3.2.1">IEEE Standards Association<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.2.2.1">
-              <p id="section-4-3.2.2.1.1"><a href="https://standards.ieee.org/initiatives/quantum-standards-activities/">IEEE Standards &amp; Projects for Quantum Technologies</a><a href="#section-4-3.2.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.2.2.1.1">IEEE Standards &amp; Projects for Quantum Technologies <span>[<a href="#ieee-sa-std" class="cite xref">ieee-sa-std</a>]</span><a href="#section-4-3.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4-3.2.2.2">
-              <p id="section-4-3.2.2.2.1"><a href="https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg">Standardization Roadmap on Quantum Applications</a><a href="#section-4-3.2.2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.2.2.2.1">Standardization Roadmap on Quantum Applications <span>[<a href="#ieee-sa-roadmap" class="cite xref">ieee-sa-roadmap</a>]</span><a href="#section-4-3.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1648,7 +1648,7 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
           <p id="section-4-3.3.1">ISO<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.3.2.1">
-              <p id="section-4-3.3.2.1.1"><a href="https://www.iso.org/committee/10138914.html">IEC/ISO JTC 3 Quantum technologies</a><a href="#section-4-3.3.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.3.2.1.1">IEC/ISO JTC 3 Quantum technologies <span>[<a href="#iso-jtc-3" class="cite xref">iso-jtc-3</a>]</span><a href="#section-4-3.3.2.1.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -1656,10 +1656,10 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
           <p id="section-4-3.4.1">ITU-T<a href="#section-4-3.4.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.4.2.1">
-              <p id="section-4-3.4.2.1.1"><a href="https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx">ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)</a><a href="#section-4-3.4.2.1.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.4.2.1.1">ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N) <span>[<a href="#itu-t-fg-qit4n" class="cite xref">itu-t-fg-qit4n</a>]</span><a href="#section-4-3.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-4-3.4.2.2">
-              <p id="section-4-3.4.2.2.1"><a href="https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y">Y.3800 series</a> on quantum key distribution networks<a href="#section-4-3.4.2.2.1" class="pilcrow">¶</a></p>
+              <p id="section-4-3.4.2.2.1">Y.3800 series on quantum key distribution networks <span>[<a href="#itu-t-y3800" class="cite xref">itu-t-y3800</a>]</span><a href="#section-4-3.4.2.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -2277,7 +2277,7 @@ Since consuming extra resources is more costly than waiting, these operations de
         <h3 id="name-multicomputer">
 <a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-multicomputer" class="section-name selfRef">Multicomputer</a>
         </h3>
-<p id="section-10.1-1">The first deployment of production-level, distant quantum entanglement is likely to be in a <em>quantum multicomputer</em> <span>[<a href="#rdv-thesis" class="cite xref">rdv-thesis</a>]</span>, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube <span>[<a href="#seitz-cosmic-cube" class="cite xref">seitz-cosmic-cube</a>]</span> to Fugaku <span>[<a href="#wikipedia-fugaku" class="cite xref">wikipedia-fugaku</a>]</span>.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture <span>[<a href="#choi-fat-tree" class="cite xref">choi-fat-tree</a>]</span> has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<p id="section-10.1-1">The first deployment of production-level, distant quantum entanglement is likely to be in a <em>quantum multicomputer</em> <span>[<a href="#rdv-thesis" class="cite xref">rdv-thesis</a>]</span> <span>[<a href="#steane-ion" class="cite xref">steane-ion</a>]</span>, based on the same principles as classical distributed-memory supercomputers from the Caltech Cosmic Cube <span>[<a href="#seitz-cosmic-cube" class="cite xref">seitz-cosmic-cube</a>]</span> to Fugaku <span>[<a href="#wikipedia-fugaku" class="cite xref">wikipedia-fugaku</a>]</span>.  Multicomputer deployments will likely involve computational nodes, optical switches, Bell state analyzers, and possibly entangled photon pair sources (all defined below).  Quantum repeaters with memory are less likely to be deployed in multicomputers, though one such architecture <span>[<a href="#choi-fat-tree" class="cite xref">choi-fat-tree</a>]</span> has been proposed. Because the current technology roadmaps favor this type of deployment, where network design choices are in conflict or unclear, multicomputer designs are given priority over wide-area networks in this set of specifications.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
 <p id="section-10.1-2">A multicomputer may be a noisy, intermediate-scale quantum (NISQ) system without quantum error correction <span>[<a href="#preskill-nisq" class="cite xref">preskill-nisq</a>]</span>, or may be a fault-tolerant system.  Fault-tolerant systems are variously described as fault-tolerant quantum computers (FTQC), fault-tolerant application-scale quantum (FASQ) systems, or cryptographically relevant quantum computers (CRQC).  FTQCs require the network to generate many more entangled states with tight timing requirements to allow distributed quantum error correction or the creation of fully error-corrected entangled states for application use.<a href="#section-10.1-2" class="pilcrow">¶</a></p>
 <p id="section-10.1-3">The program structural model is expected to be much like the classical supercomputing Message Passing Interface (MPI) <span>[<a href="#mpi-5.0" class="cite xref">mpi-5.0</a>]</span>, in the sense that nodes cooperate in a tightly coupled fashion, exchanging data and controlling program execution, with each node executing a portion of a single, large computation.  One specific implementation of Quantum MPI has, in fact, been proposed <span>[<a href="#haener-qmpi" class="cite xref">haener-qmpi</a>]</span>, but here we mean this in the broader sense.<a href="#section-10.1-3" class="pilcrow">¶</a></p>
 <p id="section-10.1-4">General hardware environment:<a href="#section-10.1-4" class="pilcrow">¶</a></p>
@@ -2661,6 +2661,27 @@ require precise knowledge of when entanglement was established or when measureme
           <p id="section-13-2.5.1"><strong>Management:</strong> Network management for configuring the devices and monitoring operation.  Managing services provided by nodes, security, addressing, etc., and monitoring health of links, collecting statistics on traffic through the node, any alerts such as security, etc.<a href="#section-13-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
+<span id="name-architecture-planes"></span><figure id="figure-1">
+        <div class="alignCenter art-text artwork" id="section-13-3.1">
+<pre>
+  +---------------------------+      +
+ / Control                   /      /|
++---------------------------+      / |
+  +---------------------------+   +  |
+ / Data                      /    |  |
++---------------------------+     |  | Management
+  +---------------------------+   |  |
+ / Quantum                   /    |  |
++---------------------------+     |  |
+  +---------------------------+   | /
+ / Device                    /    |/
++---------------------------+     +
+
+</pre>
+</div>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-architecture-planes" class="selfRef">Architecture Planes</a>
+        </figcaption></figure>
 <div id="planes-device">
 <section id="section-13.1">
         <h3 id="name-device">
@@ -2719,10 +2740,9 @@ require precise knowledge of when entanglement was established or when measureme
 <p id="section-14-2">In a layered network architecture, each layer processes a prepended header to complete its task. As messages move down the stack (from application toward actual transmission), they may be subdivided into smaller units, and additional layer-specific headers are prepended. On receipt, headers are removed as the message moves up the stack, and boundaries between messages may be altered.<a href="#section-14-2" class="pilcrow">¶</a></p>
 <p id="section-14-3">A complete network architecture consists of much more than the layers processing individual packets; many of the critical supporting protocols around naming, routing, security, network management, etc. utilize messages carried using the same protocol stack designed for application data.<a href="#section-14-3" class="pilcrow">¶</a></p>
 <p id="section-14-4">In a quantum network, this layering is less clear.  Classical network protocol layering is often presumed to include the sequential addition of headers while preparing a packet for transmission and processing proceeds down the protocol stack, with the process inverted on packet reception.  In quantum networks, the qubits themselves are not processed in this stacked fashion, and the related classical information typically involves separate messages with separate end points as hop-by-hop entanglement is extended to end-to-end entanglement through the actions of nodes all along the path.<a href="#section-14-4" class="pilcrow">¶</a></p>
-<p id="section-14-5">Nevertheless, the notion of <em>layers of responsibility</em> or <em>separation of concerns</em> is valid,with different needs at the link, network, and application.<a href="#section-14-5" class="pilcrow">¶</a></p>
-<p id="section-14-6">(More to be added here.)<a href="#section-14-6" class="pilcrow">¶</a></p>
-<span id="name-protocol-layers-2"></span><figure id="figure-1">
-        <div class="alignCenter art-text artwork" id="section-14-7.1">
+<p id="section-14-5">Nevertheless, the notion of <em>layers of responsibility</em> or <em>separation of concerns</em> is valid, with different needs at the link, network, and application.<a href="#section-14-5" class="pilcrow">¶</a></p>
+<span id="name-protocol-layers-2"></span><figure id="figure-2">
+        <div class="alignCenter art-text artwork" id="section-14-6.1">
 <pre>
 +---------------------------+
 | Application               |
@@ -2735,7 +2755,7 @@ require precise knowledge of when entanglement was established or when measureme
 +---------------------------+
 </pre>
 </div>
-<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
 <a href="#name-protocol-layers-2" class="selfRef">Protocol Layers</a>
         </figcaption></figure>
 <div id="physical-layer">
@@ -3120,9 +3140,10 @@ and may act as a Responder in connection setups by rewriting or generating new R
         <h3 id="name-link-and-channel-management">
 <a href="#section-16.7" class="section-number selfRef">16.7. </a><a href="#name-link-and-channel-management" class="section-name selfRef">Link and Channel Management</a>
         </h3>
-<p id="section-16.7-1">The first task of link management is naturally configuration of the link.<a href="#section-16.7-1" class="pilcrow">¶</a></p>
-<p id="section-16.7-2">During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.<a href="#section-16.7-2" class="pilcrow">¶</a></p>
-<p id="section-16.7-3">Supplies information about link fidelity and rate to other subsystems such as routing and connection setup.<a href="#section-16.7-3" class="pilcrow">¶</a></p>
+<p id="section-16.7-1">The first task of link management is naturally configuration of the link for operational use.  A link cannot be declared operational until a fidelity and an entanglement generation rate have been established, in order to participate in routing and resource allocation for multiplexing.  During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.<a href="#section-16.7-1" class="pilcrow">¶</a></p>
+<p id="section-16.7-2">The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters, as described above.<a href="#section-16.7-2" class="pilcrow">¶</a></p>
+<p id="section-16.7-3">Multidrop and switched links will require more extensive monitoring and reporting.<a href="#section-16.7-3" class="pilcrow">¶</a></p>
+<p id="section-16.7-4">In addition to physical parameters, logical parameters such as link identifiers and node or interface addresses must be configured.  This process may be automated for switched and multidrop links <span>[<a href="#taherkhani-autoconfig" class="cite xref">taherkhani-autoconfig</a>]</span>.<a href="#section-16.7-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3132,7 +3153,7 @@ and may act as a Responder in connection setups by rewriting or generating new R
       <h2 id="name-connections">
 <a href="#section-17" class="section-number selfRef">17. </a><a href="#name-connections" class="section-name selfRef">Connections</a>
       </h2>
-<p id="section-17-1">No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an order set of entangled states to be consumed by applications. A connection is <em>stateful</em> at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be <em>connection aware</em>, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be <em>fully stateful</em>, tracking the disposition of specific, named quantum states.<a href="#section-17-1" class="pilcrow">¶</a></p>
+<p id="section-17-1">No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an ordered set of entangled states to be consumed by applications. A connection is <em>stateful</em> at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be <em>connection aware</em>, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be <em>fully stateful</em>, tracking the disposition of specific, named quantum states.<a href="#section-17-1" class="pilcrow">¶</a></p>
 <p id="section-17-2">Connections may be created using either a fully-distributed protocol <span>[<a href="#I-D.draft-van-meter-qirg-quantum-connection-setup" class="cite xref">I-D.draft-van-meter-qirg-quantum-connection-setup</a>]</span> or a centralized mechanism.  In either case, qNodes involved in the connection receive RuleSets that are created by a single controller to coordinate local operations to build the end-to-end entangled states requested by an application.<a href="#section-17-2" class="pilcrow">¶</a></p>
 <p id="section-17-3">Connections are unaware of the shared use of resources and of other connections. Multiplexing is the responsibility of a separate subsystem, though connection setup should be done with awareness of the availability of unavailability of resources at involved nodes.<a href="#section-17-3" class="pilcrow">¶</a></p>
 </section>
@@ -3158,7 +3179,8 @@ and may act as a Responder in connection setups by rewriting or generating new R
 <a href="#section-19" class="section-number selfRef">19. </a><a href="#name-resource-management-multipl" class="section-name selfRef">Resource Management: Multiplexing and Routing</a>
       </h2>
 <p id="section-19-1">Both link usage time slots and memory can be shared among multiple connections and therefore must be actively managed via a multiplexing system.  This task is particularly challenging in switched networks.<a href="#section-19-1" class="pilcrow">¶</a></p>
-<p id="section-19-2">The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS <span>[<a href="#I-D.draft-kaws-qirg-advent" class="cite xref">I-D.draft-kaws-qirg-advent</a>]</span>.  These protocols use a unitless link cost.  It is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput <span>[<a href="#van-meter-sys-design" class="cite xref">van-meter-sys-design</a>]</span>, <span>[<a href="#van-meter-path-sel" class="cite xref">van-meter-path-sel</a>]</span>.  A number of approaches have been proposed <span>[<a href="#abane-routing" class="cite xref">abane-routing</a>]</span>.<a href="#section-19-2" class="pilcrow">¶</a></p>
+<p id="section-19-2">The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS <span>[<a href="#I-D.draft-kaws-qirg-advent" class="cite xref">I-D.draft-kaws-qirg-advent</a>]</span>.  These protocols use a unitless link cost, although one common convention in classical networks is to set link cost as inverse bandwidth.  In quantum networks it is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput <span>[<a href="#van-meter-sys-design" class="cite xref">van-meter-sys-design</a>]</span>, <span>[<a href="#van-meter-path-sel" class="cite xref">van-meter-path-sel</a>]</span>.  A number of approaches to the routing problem have been proposed in the literature <span>[<a href="#abane-routing" class="cite xref">abane-routing</a>]</span>.<a href="#section-19-2" class="pilcrow">¶</a></p>
+<p id="section-19-3">Just as switched Ethernet uses protocols such as spanning tree underneath the network routing protocols such as OSPF and internetwork routing protocols such as BGP, a single PSD can use a separate protocol for BSA assignment and switch setting in LAN-level resource allocation <span>[<a href="#tekleab-switching" class="cite xref">tekleab-switching</a>]</span>.<a href="#section-19-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="classical-comm">
@@ -3658,6 +3680,10 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
         <dd>
 <span class="refAuthor">Eisert, J.</span>, <span class="refAuthor">Jacobs, K.</span>, <span class="refAuthor">Papadopoulos, P.</span>, and <span class="refAuthor">M. Plenio</span>, <span class="refTitle">"Optimal local implementation of nonlocal quantum gates"</span>, <span class="refContent">American Physical Society (APS)</span>, <span class="seriesInfo">Physical Review A vol. 62, no. 5</span>, <span class="seriesInfo">DOI 10.1103/physreva.62.052317</span>, <time datetime="2000-10" class="refDate">October 2000</time>, <span>&lt;<a href="https://doi.org/10.1103/physreva.62.052317">https://doi.org/10.1103/physreva.62.052317</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="etsi-qkd">[etsi-qkd]</dt>
+        <dd>
+<span class="refAuthor">ETSI</span>, <span class="refTitle">"Quantum Key Distribution (QKD)"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://www.etsi.org/committee/qkd">https://www.etsi.org/committee/qkd</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="fan-dgs-dist">[fan-dgs-dist]</dt>
         <dd>
 <span class="refAuthor">Fan, X.</span>, <span class="refAuthor">Zhan, C.</span>, <span class="refAuthor">Gupta, H.</span>, and <span class="refAuthor">C. Ramakrishnan</span>, <span class="refTitle">"Optimized Distribution of Entanglement Graph States in Quantum Networks"</span>, <span class="refContent">Institute of Electrical and Electronics Engineers (IEEE)</span>, <span class="seriesInfo">IEEE Transactions on Quantum Engineering vol. 6, pp. 1-17</span>, <span class="seriesInfo">DOI 10.1109/tqe.2025.3552006</span>, <time datetime="2025" class="refDate">2025</time>, <span>&lt;<a href="https://doi.org/10.1109/tqe.2025.3552006">https://doi.org/10.1109/tqe.2025.3552006</a>&gt;</span>. </dd>
@@ -3754,9 +3780,29 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
         <dd>
 <span class="refAuthor">Zhu, A.</span>, <span class="refAuthor">Zhang, Y.</span>, <span class="refAuthor">Broberg, R. M.</span>, <span class="refAuthor">Feng, L.</span>, and <span class="refAuthor">J. M. Smith</span>, <span class="refTitle">"Quantum Datagram Control Protocol (QDCP) for IP Optical Environments"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-zhu-qirg-qdcp-01</span>, <time datetime="2026-04-01" class="refDate">1 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-zhu-qirg-qdcp-01">https://datatracker.ietf.org/doc/html/draft-zhu-qirg-qdcp-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="ieee-sa-roadmap">[ieee-sa-roadmap]</dt>
+        <dd>
+<span class="refAuthor">IEEE</span>, <span class="refTitle">"Standardization Roadmap on Quantum Applications Industry Connections Activity Initiation Document (ICAID)"</span>, <time datetime="2023" class="refDate">2023</time>, <span>&lt;<a href="https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg">https://ieee-sa.imeetcentral.com/p/eAAAAAAASqm9AAAAAFU6etg</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="ieee-sa-std">[ieee-sa-std]</dt>
+        <dd>
+<span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standards &amp; Projects for Quantum Technologies"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://standards.ieee.org/initiatives/quantum-standards-activities/">https://standards.ieee.org/initiatives/quantum-standards-activities/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="ilo-okeke-clock">[ilo-okeke-clock]</dt>
         <dd>
 <span class="refAuthor">Ilo-Okeke, E.</span>, <span class="refAuthor">Tessler, L.</span>, <span class="refAuthor">Dowling, J.</span>, and <span class="refAuthor">T. Byrnes</span>, <span class="refTitle">"Remote quantum clock synchronization without synchronized clocks"</span>, <span class="refContent">Springer Science and Business Media LLC</span>, <span class="seriesInfo">npj Quantum Information vol. 4, no. 1</span>, <span class="seriesInfo">DOI 10.1038/s41534-018-0090-2</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://doi.org/10.1038/s41534-018-0090-2">https://doi.org/10.1038/s41534-018-0090-2</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="iso-jtc-3">[iso-jtc-3]</dt>
+        <dd>
+<span class="refAuthor">ISO</span>, <span class="refTitle">"IEC/ISO JTC 3 Quantum technologies"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://www.iso.org/committee/10138914.html">https://www.iso.org/committee/10138914.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="itu-t-fg-qit4n">[itu-t-fg-qit4n]</dt>
+        <dd>
+<span class="refAuthor">ITU-T</span>, <span class="refTitle">"ITU-T Focus Group on Quantum Information Technology for Networks (FG-QIT4N)"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx">https://www.itu.int/en/ITU-T/focusgroups/qit4n/Pages/default.aspx</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="itu-t-y3800">[itu-t-y3800]</dt>
+        <dd>
+<span class="refAuthor">ITU-T</span>, <span class="refTitle">"Y.3800 Series"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y">https://www.itu.int/itu-t/recommendations/index.aspx?ser=Y</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="khatri-spooky">[khatri-spooky]</dt>
         <dd>
@@ -3926,9 +3972,17 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
         <dd>
 <span class="refAuthor">Sinclair, J.</span>, <span class="refAuthor">Ramette, J.</span>, <span class="refAuthor">Grinkemeyer, B.</span>, <span class="refAuthor">Bluvstein, D.</span>, <span class="refAuthor">Lukin, M.</span>, and <span class="refAuthor">V. Vuletić</span>, <span class="refTitle">"Fault-tolerant optical interconnects for neutral-atom arrays"</span>, <span class="refContent">arXiv</span>, <span class="seriesInfo">DOI 10.48550/ARXIV.2408.08955</span>, <time datetime="2024" class="refDate">2024</time>, <span>&lt;<a href="https://doi.org/10.48550/ARXIV.2408.08955">https://doi.org/10.48550/ARXIV.2408.08955</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="steane-ion">[steane-ion]</dt>
+        <dd>
+<span class="refAuthor">Steane, A.</span> and <span class="refAuthor">D. Lucas</span>, <span class="refTitle">"Quantum computing with trapped ions, atoms and light"</span>, <span class="refContent">arXiv</span>, <span class="seriesInfo"> arXiv</span>, <span class="seriesInfo">DOI 10.48550/ARXIV.QUANT-PH/0004053</span>, <time datetime="2000" class="refDate">2000</time>, <span>&lt;<a href="https://doi.org/10.48550/ARXIV.QUANT-PH/0004053">https://doi.org/10.48550/ARXIV.QUANT-PH/0004053</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="sutcliffe-dist-qec">[sutcliffe-dist-qec]</dt>
         <dd>
 <span class="refAuthor">Sutcliffe, E.</span>, <span class="refAuthor">Jonnadula, B.</span>, <span class="refAuthor">Le Gall, C.</span>, <span class="refAuthor">Moylett, A.</span>, and <span class="refAuthor">C. Westoby</span>, <span class="refTitle">"Distributed Quantum Error Correction Based on Hyperbolic Floquet Codes"</span>, <span class="refContent">IEEE</span>, <span class="seriesInfo">2025 IEEE International Conference on Quantum Computing and Engineering (QCE) pp. 649-657</span>, <span class="seriesInfo">DOI 10.1109/qce65121.2025.00076</span>, <time datetime="2025-08" class="refDate">August 2025</time>, <span>&lt;<a href="https://doi.org/10.1109/qce65121.2025.00076">https://doi.org/10.1109/qce65121.2025.00076</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="taherkhani-autoconfig">[taherkhani-autoconfig]</dt>
+        <dd>
+<span class="refAuthor">Taherkhani, A.</span>, <span class="refAuthor">Todd, A.</span>, <span class="refAuthor">Teramoto, K.</span>, <span class="refAuthor">Meter, R.</span>, and <span class="refAuthor">S. Nagayama</span>, <span class="refTitle">"Automatic Configuration Protocols for Optical Quantum Networks"</span>, <span class="refContent">IEEE</span>, <span class="seriesInfo">2025 IEEE International Conference on Quantum Computing and Engineering (QCE) pp. 1263-1273</span>, <span class="seriesInfo">DOI 10.1109/qce65121.2025.00141</span>, <time datetime="2025-08" class="refDate">August 2025</time>, <span>&lt;<a href="https://doi.org/10.1109/qce65121.2025.00141">https://doi.org/10.1109/qce65121.2025.00141</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="taherkhani-byz">[taherkhani-byz]</dt>
         <dd>
@@ -3937,6 +3991,10 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
 <dt id="tdc_toolkit">[tdc_toolkit]</dt>
         <dd>
 <span class="refAuthor">Todd, A.</span> and <span class="refAuthor">K. Teramoto</span>, <span class="refTitle">"tdc_toolkit"</span>, <span class="refContent">Zenodo</span>, <span class="seriesInfo">DOI 10.5281/ZENODO.16932740</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://doi.org/10.5281/ZENODO.16932740">https://doi.org/10.5281/ZENODO.16932740</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="tekleab-switching">[tekleab-switching]</dt>
+        <dd>
+<span class="refAuthor">Tekleab, A.</span>, <span class="refAuthor">Shen, Y.</span>, <span class="refAuthor">Yutaro, Y.</span>, <span class="refAuthor">Taherkhani, A.</span>, <span class="refAuthor">Van Meter, R.</span>, and <span class="refAuthor">S. Nagayama</span>, <span class="refTitle">"A Distributed Switching Protocol for Quantum Networks"</span>, <span class="refContent">arXiv</span>, <span class="seriesInfo">DOI 10.48550/ARXIV.2605.07295</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://doi.org/10.48550/ARXIV.2605.07295">https://doi.org/10.48550/ARXIV.2605.07295</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="tennenhouse-an-arch">[tennenhouse-an-arch]</dt>
         <dd>
