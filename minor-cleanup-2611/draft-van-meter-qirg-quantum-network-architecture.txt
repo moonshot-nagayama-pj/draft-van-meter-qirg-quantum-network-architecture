@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 9 June 2027                                     Keio University
-                                                         6 December 2026
+Expires: 11 June 2027                                    Keio University
+                                                         8 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -2091,19 +2091,33 @@ Table of Contents
 16.7.  Link and Channel Management
 
    The first task of link management is naturally configuration of the
-   link.
+   link for operational use.  A link cannot be declared operational
+   until a fidelity and an entanglement generation rate have been
+   established, in order to participate in routing and resource
+   allocation for multiplexing.  During operation, the ongoing tasks
+   include management of fidelity, trial rate, detection parameters,
+   etc.
 
-   During operation, the ongoing tasks include management of fidelity,
-   trial rate, detection parameters, etc.
+   The link and channel management subsystem supply information about
+   link fidelity and rate to other subsystems such as routing and
+   multiplexing to support connection setup.  Initial values may be hand
+   configured.  Although these values may remain static in some
+   networks, robust, autonomous operation will require continous
+   monitoring and updating of physical parameters, as described above.
 
-   Supplies information about link fidelity and rate to other subsystems
-   such as routing and connection setup.
+   Multidrop and switched links will require more extensive monitoring
+   and reporting.
+
+   In addition to physical parameters, logical parameters such as link
+   identifiers and node or interface addresses must be configured.  This
+   process may be automated for switched and multidrop links
+   [taherkhani-autoconfig].
 
 17.  Connections
 
    No task involving quantum communication ever involves a single qubit
    or single entangled state.  The connection provides the framework for
-   managing the creation of an order set of entangled states to be
+   managing the creation of an ordered set of entangled states to be
    consumed by applications.  A connection is _stateful_ at the end
    nodes.  Nodes involved in the creation of end-to-end entanglement for
    those end nodes will be _connection aware_, meaning that they can
@@ -2143,11 +2157,20 @@ Table of Contents
    The discovery of the physical topology can be based on link state
    protocols, such as direct adaptation of OSPF or IS-IS
    [I-D.draft-kaws-qirg-advent].  These protocols use a unitless link
-   cost.  It is known that, at least for certain physical systems,
-   selecting a link cost corresponding to "seconds per Bell pair of a
-   given fidelity" produces good correlation between low path cost and
-   high throughput [van-meter-sys-design], [van-meter-path-sel].  A
-   number of approaches have been proposed [abane-routing].
+   cost, although one common convention in classical networks is to set
+   link cost as inverse bandwidth.  In quantum networks it is known
+   that, at least for certain physical systems, selecting a link cost
+   corresponding to "seconds per Bell pair of a given fidelity" produces
+   good correlation between low path cost and high throughput
+   [van-meter-sys-design], [van-meter-path-sel].  A number of approaches
+   to the routing problem have been proposed in the literature
+   [abane-routing].
+
+   Just as switched Ethernet uses protocols such as spanning tree
+   underneath the network routing protocols such as OSPF and
+   internetwork routing protocols such as BGP, a single PSD can use a
+   separate protocol for BSA assignment and switch setting in LAN-level
+   resource allocation [tekleab-switching].
 
 20.  Classical Communication
 
@@ -3250,6 +3273,14 @@ Table of Contents
               DOI 10.1109/qce65121.2025.00076, August 2025,
               <https://doi.org/10.1109/qce65121.2025.00076>.
 
+   [taherkhani-autoconfig]
+              Taherkhani, A., Todd, A., Teramoto, K., Meter, R., and S.
+              Nagayama, "Automatic Configuration Protocols for Optical
+              Quantum Networks", IEEE, 2025 IEEE International
+              Conference on Quantum Computing and Engineering (QCE) pp.
+              1263-1273, DOI 10.1109/qce65121.2025.00141, August 2025,
+              <https://doi.org/10.1109/qce65121.2025.00141>.
+
    [taherkhani-byz]
               Taherkhani, M., Navi, K., and R. Meter, "Resource-aware
               system architecture model for implementation of quantum
@@ -3262,6 +3293,13 @@ Table of Contents
               Todd, A. and K. Teramoto, "tdc_toolkit", Zenodo,
               DOI 10.5281/ZENODO.16932740, June 2026,
               <https://doi.org/10.5281/ZENODO.16932740>.
+
+   [tekleab-switching]
+              Tekleab, A., Shen, Y., Yutaro, Y., Taherkhani, A., Van
+              Meter, R., and S. Nagayama, "A Distributed Switching
+              Protocol for Quantum Networks", arXiv,
+              DOI 10.48550/ARXIV.2605.07295, 2026,
+              <https://doi.org/10.48550/ARXIV.2605.07295>.
 
    [tennenhouse-an-arch]
               Tennenhouse, D. and D. Wetherall, "Towards an active

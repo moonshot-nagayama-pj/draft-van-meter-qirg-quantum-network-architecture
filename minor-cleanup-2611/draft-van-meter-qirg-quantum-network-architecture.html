@@ -1048,7 +1048,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Van Meter, et al.</td>
-<td class="center">Expires 9 June 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1061,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-van-meter-qirg-quantum-network-architecture-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-06" class="published">6 December 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1119,7 +1119,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -3140,9 +3140,10 @@ and may act as a Responder in connection setups by rewriting or generating new R
         <h3 id="name-link-and-channel-management">
 <a href="#section-16.7" class="section-number selfRef">16.7. </a><a href="#name-link-and-channel-management" class="section-name selfRef">Link and Channel Management</a>
         </h3>
-<p id="section-16.7-1">The first task of link management is naturally configuration of the link.<a href="#section-16.7-1" class="pilcrow">¶</a></p>
-<p id="section-16.7-2">During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.<a href="#section-16.7-2" class="pilcrow">¶</a></p>
-<p id="section-16.7-3">Supplies information about link fidelity and rate to other subsystems such as routing and connection setup.<a href="#section-16.7-3" class="pilcrow">¶</a></p>
+<p id="section-16.7-1">The first task of link management is naturally configuration of the link for operational use.  A link cannot be declared operational until a fidelity and an entanglement generation rate have been established, in order to participate in routing and resource allocation for multiplexing.  During operation, the ongoing tasks include management of fidelity, trial rate, detection parameters, etc.<a href="#section-16.7-1" class="pilcrow">¶</a></p>
+<p id="section-16.7-2">The link and channel management subsystem supply information about link fidelity and rate to other subsystems such as routing and multiplexing to support connection setup.  Initial values may be hand configured.  Although these values may remain static in some networks, robust, autonomous operation will require continous monitoring and updating of physical parameters, as described above.<a href="#section-16.7-2" class="pilcrow">¶</a></p>
+<p id="section-16.7-3">Multidrop and switched links will require more extensive monitoring and reporting.<a href="#section-16.7-3" class="pilcrow">¶</a></p>
+<p id="section-16.7-4">In addition to physical parameters, logical parameters such as link identifiers and node or interface addresses must be configured.  This process may be automated for switched and multidrop links <span>[<a href="#taherkhani-autoconfig" class="cite xref">taherkhani-autoconfig</a>]</span>.<a href="#section-16.7-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3152,7 +3153,7 @@ and may act as a Responder in connection setups by rewriting or generating new R
       <h2 id="name-connections">
 <a href="#section-17" class="section-number selfRef">17. </a><a href="#name-connections" class="section-name selfRef">Connections</a>
       </h2>
-<p id="section-17-1">No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an order set of entangled states to be consumed by applications. A connection is <em>stateful</em> at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be <em>connection aware</em>, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be <em>fully stateful</em>, tracking the disposition of specific, named quantum states.<a href="#section-17-1" class="pilcrow">¶</a></p>
+<p id="section-17-1">No task involving quantum communication ever involves a single qubit or single entangled state. The connection provides the framework for managing the creation of an ordered set of entangled states to be consumed by applications. A connection is <em>stateful</em> at the end nodes. Nodes involved in the creation of end-to-end entanglement for those end nodes will be <em>connection aware</em>, meaning that they can identify resources and messages and carry out communication tasks necessary for a specific connection, but may not have substantial amounts of state that is dynamically updated on a per-action basis; any actions for nodes in this class must be idempotent or known to occur only once. Some or all nodes may be <em>fully stateful</em>, tracking the disposition of specific, named quantum states.<a href="#section-17-1" class="pilcrow">¶</a></p>
 <p id="section-17-2">Connections may be created using either a fully-distributed protocol <span>[<a href="#I-D.draft-van-meter-qirg-quantum-connection-setup" class="cite xref">I-D.draft-van-meter-qirg-quantum-connection-setup</a>]</span> or a centralized mechanism.  In either case, qNodes involved in the connection receive RuleSets that are created by a single controller to coordinate local operations to build the end-to-end entangled states requested by an application.<a href="#section-17-2" class="pilcrow">¶</a></p>
 <p id="section-17-3">Connections are unaware of the shared use of resources and of other connections. Multiplexing is the responsibility of a separate subsystem, though connection setup should be done with awareness of the availability of unavailability of resources at involved nodes.<a href="#section-17-3" class="pilcrow">¶</a></p>
 </section>
@@ -3178,7 +3179,8 @@ and may act as a Responder in connection setups by rewriting or generating new R
 <a href="#section-19" class="section-number selfRef">19. </a><a href="#name-resource-management-multipl" class="section-name selfRef">Resource Management: Multiplexing and Routing</a>
       </h2>
 <p id="section-19-1">Both link usage time slots and memory can be shared among multiple connections and therefore must be actively managed via a multiplexing system.  This task is particularly challenging in switched networks.<a href="#section-19-1" class="pilcrow">¶</a></p>
-<p id="section-19-2">The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS <span>[<a href="#I-D.draft-kaws-qirg-advent" class="cite xref">I-D.draft-kaws-qirg-advent</a>]</span>.  These protocols use a unitless link cost.  It is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput <span>[<a href="#van-meter-sys-design" class="cite xref">van-meter-sys-design</a>]</span>, <span>[<a href="#van-meter-path-sel" class="cite xref">van-meter-path-sel</a>]</span>.  A number of approaches have been proposed <span>[<a href="#abane-routing" class="cite xref">abane-routing</a>]</span>.<a href="#section-19-2" class="pilcrow">¶</a></p>
+<p id="section-19-2">The discovery of the physical topology can be based on link state protocols, such as direct adaptation of OSPF or IS-IS <span>[<a href="#I-D.draft-kaws-qirg-advent" class="cite xref">I-D.draft-kaws-qirg-advent</a>]</span>.  These protocols use a unitless link cost, although one common convention in classical networks is to set link cost as inverse bandwidth.  In quantum networks it is known that, at least for certain physical systems, selecting a link cost corresponding to "seconds per Bell pair of a given fidelity" produces good correlation between low path cost and high throughput <span>[<a href="#van-meter-sys-design" class="cite xref">van-meter-sys-design</a>]</span>, <span>[<a href="#van-meter-path-sel" class="cite xref">van-meter-path-sel</a>]</span>.  A number of approaches to the routing problem have been proposed in the literature <span>[<a href="#abane-routing" class="cite xref">abane-routing</a>]</span>.<a href="#section-19-2" class="pilcrow">¶</a></p>
+<p id="section-19-3">Just as switched Ethernet uses protocols such as spanning tree underneath the network routing protocols such as OSPF and internetwork routing protocols such as BGP, a single PSD can use a separate protocol for BSA assignment and switch setting in LAN-level resource allocation <span>[<a href="#tekleab-switching" class="cite xref">tekleab-switching</a>]</span>.<a href="#section-19-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="classical-comm">
@@ -3978,6 +3980,10 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
         <dd>
 <span class="refAuthor">Sutcliffe, E.</span>, <span class="refAuthor">Jonnadula, B.</span>, <span class="refAuthor">Le Gall, C.</span>, <span class="refAuthor">Moylett, A.</span>, and <span class="refAuthor">C. Westoby</span>, <span class="refTitle">"Distributed Quantum Error Correction Based on Hyperbolic Floquet Codes"</span>, <span class="refContent">IEEE</span>, <span class="seriesInfo">2025 IEEE International Conference on Quantum Computing and Engineering (QCE) pp. 649-657</span>, <span class="seriesInfo">DOI 10.1109/qce65121.2025.00076</span>, <time datetime="2025-08" class="refDate">August 2025</time>, <span>&lt;<a href="https://doi.org/10.1109/qce65121.2025.00076">https://doi.org/10.1109/qce65121.2025.00076</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="taherkhani-autoconfig">[taherkhani-autoconfig]</dt>
+        <dd>
+<span class="refAuthor">Taherkhani, A.</span>, <span class="refAuthor">Todd, A.</span>, <span class="refAuthor">Teramoto, K.</span>, <span class="refAuthor">Meter, R.</span>, and <span class="refAuthor">S. Nagayama</span>, <span class="refTitle">"Automatic Configuration Protocols for Optical Quantum Networks"</span>, <span class="refContent">IEEE</span>, <span class="seriesInfo">2025 IEEE International Conference on Quantum Computing and Engineering (QCE) pp. 1263-1273</span>, <span class="seriesInfo">DOI 10.1109/qce65121.2025.00141</span>, <time datetime="2025-08" class="refDate">August 2025</time>, <span>&lt;<a href="https://doi.org/10.1109/qce65121.2025.00141">https://doi.org/10.1109/qce65121.2025.00141</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="taherkhani-byz">[taherkhani-byz]</dt>
         <dd>
 <span class="refAuthor">Taherkhani, M.</span>, <span class="refAuthor">Navi, K.</span>, and <span class="refAuthor">R. Meter</span>, <span class="refTitle">"Resource-aware system architecture model for implementation of quantum aided Byzantine agreement on quantum repeater networks"</span>, <span class="refContent">IOP Publishing</span>, <span class="seriesInfo">Quantum Science and Technology vol. 3, no. 1, pp. 014011</span>, <span class="seriesInfo">DOI 10.1088/2058-9565/aa9bb1</span>, <time datetime="2017-12" class="refDate">December 2017</time>, <span>&lt;<a href="https://doi.org/10.1088/2058-9565/aa9bb1">https://doi.org/10.1088/2058-9565/aa9bb1</a>&gt;</span>. </dd>
@@ -3985,6 +3991,10 @@ This minimal local naming scheme provided by the RuleSet engine, combined with j
 <dt id="tdc_toolkit">[tdc_toolkit]</dt>
         <dd>
 <span class="refAuthor">Todd, A.</span> and <span class="refAuthor">K. Teramoto</span>, <span class="refTitle">"tdc_toolkit"</span>, <span class="refContent">Zenodo</span>, <span class="seriesInfo">DOI 10.5281/ZENODO.16932740</span>, <time datetime="2026-06" class="refDate">June 2026</time>, <span>&lt;<a href="https://doi.org/10.5281/ZENODO.16932740">https://doi.org/10.5281/ZENODO.16932740</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="tekleab-switching">[tekleab-switching]</dt>
+        <dd>
+<span class="refAuthor">Tekleab, A.</span>, <span class="refAuthor">Shen, Y.</span>, <span class="refAuthor">Yutaro, Y.</span>, <span class="refAuthor">Taherkhani, A.</span>, <span class="refAuthor">Van Meter, R.</span>, and <span class="refAuthor">S. Nagayama</span>, <span class="refTitle">"A Distributed Switching Protocol for Quantum Networks"</span>, <span class="refContent">arXiv</span>, <span class="seriesInfo">DOI 10.48550/ARXIV.2605.07295</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://doi.org/10.48550/ARXIV.2605.07295">https://doi.org/10.48550/ARXIV.2605.07295</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="tennenhouse-an-arch">[tennenhouse-an-arch]</dt>
         <dd>
