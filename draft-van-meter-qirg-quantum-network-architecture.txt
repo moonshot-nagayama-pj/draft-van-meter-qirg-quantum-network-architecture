@@ -5,8 +5,8 @@
 QIRG                                                        R. Van Meter
 Internet-Draft                                        N. Benchasattabuse
 Intended status: Informational                             A. Taherkhani
-Expires: 11 June 2027                                    Keio University
-                                                         8 December 2026
+Expires: 4 July 2027                                     Keio University
+                                                        31 December 2026
 
 
                      A Quantum Network Architecture
@@ -51,7 +51,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
@@ -168,7 +168,8 @@ Table of Contents
      20.5.  Management plane: Node and link management
      20.6.  Mechanisms
    21. Naming and Addressing
-     21.1.  State naming and management in RuleSets
+     21.1.  Naming and addressing of nodes
+     21.2.  State naming and management in RuleSets
    22. Example Networks
      22.1.  Fully Connected Point-to-Point
      22.2.  Single Optical Switch
@@ -2275,7 +2276,12 @@ Table of Contents
 
 21.  Naming and Addressing
 
-21.1.  State naming and management in RuleSets
+21.1.  Naming and addressing of nodes
+
+   Discovery of node names for connection and management purposes must
+   be included here.
+
+21.2.  State naming and management in RuleSets
 
    (Incorporates naming material from Naphan's thesis.  Probably needs
    updating to account for testbed realities.)
@@ -2310,8 +2316,8 @@ Table of Contents
    available in that pool).  This structured internal naming is vital
    for deterministic local operations and for preventing local
    operational mismatches that could lead to problems like the
-   leapfrogging issue if not handled carefully at a higher protocol
-   design level.
+   leapfrogging issue [van-meter-ieee-network] if not handled carefully
+   at a higher protocol design level.
 
    The RuleSet execution mechanism itself, therefore, only requires and
    manages this local <tag,seq no.> system for resource identification
@@ -3315,6 +3321,13 @@ Table of Contents
               Emerging Technologies in Computing Systems vol. 3, no. 4,
               pp. 1-23, DOI 10.1145/1324177.1324179, January 2008,
               <https://doi.org/10.1145/1324177.1324179>.
+
+   [van-meter-ieee-network]
+              Meter, R., "Quantum networking and internetworking",
+              Institute of Electrical and Electronics Engineers (IEEE),
+              IEEE Network vol. 26, no. 4, pp. 59-64,
+              DOI 10.1109/mnet.2012.6246754, 2012,
+              <https://doi.org/10.1109/mnet.2012.6246754>.
 
    [van-meter-opt-timing]
               Van Meter, R., Satoh, T., Nagayama, S., Matsuo, T., and S.
