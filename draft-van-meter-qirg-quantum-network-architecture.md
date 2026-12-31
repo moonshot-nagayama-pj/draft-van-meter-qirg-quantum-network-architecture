@@ -339,6 +339,7 @@ informative:
   tekleab-switching: DOI.10.48550/arXiv.2605.07295
   tennenhouse-an-arch: DOI.10.1145/231699.231701
   van-meter-dist-arith: DOI.10.1145/1324177.1324179
+  van-meter-ieee-network: DOI.10.1109/MNET.2012.6246754
   van-meter-opt-timing: DOI.10.48550/arXiv.1701.04586
   van-meter-path-sel: DOI.10.1007/s13119-013-0026-2
   van-meter-qi-arch: DOI.10.1109/QCE53715.2022.00055
@@ -1410,6 +1411,10 @@ Within the management plane, all communication is classical, supporting the netw
 
 # Naming and Addressing
 
+## Naming and addressing of nodes
+
+Discovery of node names for connection and management purposes must be included here.
+
 ## State naming and management in RuleSets
 
 (Incorporates naming material from Naphan's thesis. Probably needs updating to account for testbed realities.)
@@ -1426,7 +1431,7 @@ Within a RuleSet instance on a given node, the RuleSet mechanism identifies a qu
 To ensure an unambiguous and absolute ordering of multiple resources that may share the same tag (e.g., several Bell pairs awaiting purification), each resource, upon being allocated to a tag, is automatically assigned a *sequence number* by the local RuleSet engine.
 The combination `<tag,seq no.>` thus serves as a distinct and locally unique key within that RuleSet instance for referencing a resource and associating it with relevant metadata, such as its tracked fidelity.
 Actions specified within Rules typically reference these resources based on their tag and their relative order within that tag, for instance, by operating on the resource with the smallest sequence number (i.e., the oldest available in that pool).
-This structured internal naming is vital for deterministic local operations and for preventing local operational mismatches that could lead to problems like the leapfrogging issue if not handled carefully at a higher protocol design level.
+This structured internal naming is vital for deterministic local operations and for preventing local operational mismatches that could lead to problems like the leapfrogging issue {{van-meter-ieee-network}} if not handled carefully at a higher protocol design level.
 
 The RuleSet execution mechanism itself, therefore, only requires and manages this local `<tag,seq no.>` system for resource identification within a single node's RuleSet instance; it does not impose any inherent restrictions or requirements on how shared entangled states are identified between nodes.
 It is recommended that a strategy be used wherein the RuleSet creator (e.g., the Responder during connection setup) devises RuleSets such that the `<tag,seq no.>` is kept consistent across the RuleSets of all nodes involved in a particular joint operation on that resource.
